@@ -44,8 +44,8 @@ iframe{display:block;width:100%;height:100%;border:0;background:#f3f4f2}
   window.addEventListener('message', function (e) {
     var d = e.data;
     if (!d || typeof d !== 'object' || !CERCEVE_ADRESI.test(e.origin) || !bizden(e.source)) return;
-    if (d.atik === 'hazir') { var v = oku(); e.source.postMessage({ atik: 'anahtar', anahtar: v.anahtar || '', eposta: v.eposta || '' }, e.origin); }
-    if (d.atik === 'sakla') yaz({ anahtar: /^[\w-]{16,200}$/.test(d.anahtar) ? d.anahtar : '', eposta: String(d.eposta || '').slice(0, 200) });
+    if (d.atik === 'hazir') { var v = oku(); e.source.postMessage({ atik: 'anahtar', anahtar: v.anahtar || '', eposta: v.eposta || '', kod: v.kod || 0 }, e.origin); }
+    if (d.atik === 'sakla') yaz({ anahtar: /^[\w-]{16,200}$/.test(d.anahtar) ? d.anahtar : '', eposta: String(d.eposta || '').slice(0, 200), kod: Number(d.kod) || 0 });
   });
   f.src = UYGULAMA + ek;
   document.body.appendChild(f);
